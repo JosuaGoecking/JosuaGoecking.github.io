@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>27.12.2026 – Bibelstellen</title>
+  <link rel="stylesheet" href="../style_shared.css">
+  <link rel="stylesheet" href="../style_index.css">
+  <link rel="stylesheet" href="../style_verse.css">
+  <style>
+    /* ── Suchleiste ── */
+    .search-bar {
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      padding: 0 1.5rem;
+      position: relative;
+    }
+    .search-bar__input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      letter-spacing: .02em;
+      padding: .85rem 1rem .85rem 2.5rem;
+      outline: none;
+      transition: border-color .2s ease, background .2s ease;
+    }
+    .search-bar__input::placeholder {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .search-bar__input:focus {
+      border-color: var(--gold-dim);
+      background: #161622;
+    }
+    .search-bar__icon {
+      position: absolute;
+      left: 1.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold-dim);
+      font-size: .95rem;
+      pointer-events: none;
+    }
+    .search-bar__count {
+      text-align: center;
+      font-family: var(--font-fine);
+      font-style: italic;
+      font-size: .85rem;
+      color: var(--text-muted);
+      margin-top: .6rem;
+    }
+
+    /* ── Verweise: verstecken statt neu laden ── */
+    .scripture-card[hidden] { display: none; }
+
+    /* ── Verse-Sektion (statt eigener Seite) ── */
+    .verses-section {
+      max-width: 640px;
+      margin: 2rem auto 0;
+      padding: 0 1.25rem 5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+      scroll-margin-top: 2rem;
+    }
+    .verses-section .verse-card {
+      scroll-margin-top: 2rem;
+      animation: none; /* nicht bei jedem Laden neu einblenden */
+    }
+    .verse-card__gotop {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      margin-top: 1.25rem;
+      font-family: var(--font-display);
+      font-size: .6rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .verse-card__gotop:hover { color: var(--gold); }
+
+    /* Zielanker kurz hervorheben */
+    .verse-card:target {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px var(--gold-dim);
+    }
+  </style>
+</head>
+<body>
+
+  <a class="back-link" href="#top">Übersicht</a>
+
+  <header class="page-header" id="top">
+    <h1 class="page-header__title">Bibelstellen</h1>
+    <p class="page-header__date">27.12.2026</p>
+  </header>
+
+  <div class="divider" aria-hidden="true">
+    <span class="divider__symbol">✦</span>
+  </div>
+
+  <div class="search-bar">
+    <span class="search-bar__icon" aria-hidden="true">✦</span>
+    <input
+      type="search"
+      id="scriptureSearch"
+      class="search-bar__input"
+      placeholder="Bibelstelle oder Vers suchen …"
+      autocomplete="off"
+    >
+    <p class="search-bar__count" id="searchCount"></p>
+  </div>
+
+  <main>
+    <ul class="scripture-grid" role="list" id="scriptureGrid">
+      
+      <li class="scripture-card" data-search="joh 16,16 jesus went on to say, ‘in a little while you will see me no more, and then after a little while you will see me.’">
+        <a href="#verse-1">Joh 16,16</a>
+      </li>
+      
+      <li class="scripture-card" data-search="joh 16,13-15 but when he, the spirit of truth, comes, he will guide you into all the truth. he will not speak on his own; he will speak only what he hears, and he will tell you what is yet to come. he will glorify me because it is from me that he will receive what he will make known to you. all that belongs to the father is mine. that is why i said the spirit will receive from me what he will make known to you.’">
+        <a href="#verse-2">Joh 16,13-15</a>
+      </li>
+      
+      <li class="scripture-card" data-search="1.thess 5,19 do not quench the spirit.">
+        <a href="#verse-3">1.Thess 5,19</a>
+      </li>
+      
+      <li class="scripture-card" data-search="rö 8,14 for those who are led by the spirit of god are the children of god.">
+        <a href="#verse-4">Rö 8,14</a>
+      </li>
+      
+      <li class="scripture-card" data-search="2.kor 5,14 for christ’s love compels us, because we are convinced that one died for all, and therefore all died.">
+        <a href="#verse-5">2.Kor 5,14</a>
+      </li>
+      
+      <li class="scripture-card" data-search="gal 2,20 i have been crucified with christ and i no longer live, but christ lives in me. the life i now live in the body, i live by faith in the son of god, who loved me and gave himself for me.">
+        <a href="#verse-6">Gal 2,20</a>
+      </li>
+      
+      <li class="scripture-card" data-search="2.kor 3,17 now the lord is the spirit, and where the spirit of the lord is, there is freedom.">
+        <a href="#verse-7">2.Kor 3,17</a>
+      </li>
+      
+      <li class="scripture-card" data-search="mt 7,20 thus, by their fruit you will recognise them.">
+        <a href="#verse-8">Mt 7,20</a>
+      </li>
+      
+      <li class="scripture-card" data-search="joh 16,7-11 but very truly i tell you, it is for your good that i am going away. unless i go away, the advocate will not come to you; but if i go, i will send him to you. when he comes, he will prove the world to be in the wrong about sin and righteousness and judgment: about sin, because people do not believe in me; about righteousness, because i am going to the father, where you can see me no longer; and about judgment, because the prince of this world now stands condemned.">
+        <a href="#verse-9">Joh 16,7-11</a>
+      </li>
+      
+      <li class="scripture-card" data-search="joh 6,63 the spirit gives life; the flesh counts for nothing. the words i have spoken to you – they are full of the spirit and life.">
+        <a href="#verse-10">Joh 6,63</a>
+      </li>
+      
+      <li class="scripture-card" data-search="rö 5,5 and hope does not put us to shame, because god’s love has been poured out into our hearts through the holy spirit, who has been given to us.">
+        <a href="#verse-11">Rö 5,5</a>
+      </li>
+      
+      <li class="scripture-card" data-search="apg 1,8 but you will receive power when the holy spirit comes on you; and you will be my witnesses in jerusalem, and in all judea and samaria, and to the ends of the earth.’">
+        <a href="#verse-12">Apg 1,8</a>
+      </li>
+      
+      <li class="scripture-card" data-search="gal 5,22 but the fruit of the spirit is love, joy, peace, forbearance, kindness, goodness, faithfulness,">
+        <a href="#verse-13">Gal 5,22</a>
+      </li>
+      
+      <li class="scripture-card" data-search="gal 5,16 so i say, live by the spirit, and you will not gratify the desires of the flesh.">
+        <a href="#verse-14">Gal 5,16</a>
+      </li>
+      
+      <li class="scripture-card" data-search="gal 5,19 the acts of the flesh are obvious: sexual immorality, impurity and debauchery;">
+        <a href="#verse-15">Gal 5,19</a>
+      </li>
+      
+      <li class="scripture-card" data-search="joh 1,12 yet to all who did receive him, to those who believed in his name, he gave the right to become children of god –">
+        <a href="#verse-16">Joh 1,12</a>
+      </li>
+      
+    </ul>
+  </main>
+
+  <footer class="page-footer">
+    <p>16 Stellen</p>
+  </footer>
+
+  <section class="verses-section">
+    
+    <article class="verse-card" id="verse-1">
+      <span class="verse-card__corners" aria-hidden="true"></span>
+
+      <div class="verse-card__rule" aria-hidden="true">
+        <span class="verse-card__rule-symbol">✦</span>
+      </div>
+
+      <span class="verse-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+      <p class="verse-card__text">Jesus went on to say, ‘In a little while you will see me no more, and then after a little while you will see me.’</p>
+
+      <footer class="verse-card__footer">
+        <span class="verse-card__footer-line"></span>
+        <a class="verse-card__reference" target="_blank" href="https://www.bibleserver.com/NIV/Joh16:16">Joh 16,16</a>
+      </footer>
+
+      <a class="verse-card__gotop" href="#top">↑ Zur Übersicht</a>
+    </article>
+    
+    <article class="verse-card" id="verse-2">
+      <span class="verse-card__corners" aria-hidden="true"></span>
+
+      <div class="verse-card__rule" aria-hidden="true">
+        <span class="verse-card__rule-symbol">✦</span>
+      </div>
+
+      <span class="verse-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+      <p class="verse-card__text">But when he, the Spirit of truth, comes, he will guide you into all the truth. He will not speak on his own; he will speak only what he hears, and he will tell you what is yet to come. He will glorify me because it is from me that he will receive what he will make known to you. All that belongs to the Father is mine. That is why I said the Spirit will receive from me what he will make known to you.’</p>
+
+      <footer class="verse-card__footer">
+        <span class="verse-card__footer-line"></span>
+        <a class="verse-card__reference" target="_blank" href="https://www.bibleserver.com/NIV/Joh16,13-15">Joh 16,13-15</a>
+      </footer>
+
+      <a class="verse-card__gotop" href="#top">↑ Zur Übersicht</a>
+    </article>
+    
+    <article class="verse-card" id="verse-3">
+      <span class="verse-card__corners" aria-hidden="true"></span>
+
+      <div class="verse-card__rule" aria-hidden="true">
+        <span class="verse-card__rule-symbol">✦</span>
+      </div>
+
+      <span class="verse-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+      <p class="verse-card__text">Do not quench the Spirit.</p>
+
+      <footer class="verse-card__footer">
+        <span class="verse-card__footer-line"></span>
+        <a class="verse-card__reference" target="_blank" href="https://www.bibleserver.com/NIV/1.Thess5:19">1.Thess 5,19</a>
+      </footer>
+
+      <a class="verse-card__gotop" href="#top">↑ Zur Übersicht</a>
+    </article>
+    
+    <article class="verse-card" id="verse-4">
+      <span class="verse-card__corners" aria-hidden="true"></span>
+
+      <div class="verse-card__rule" aria-hidden="true">
+        <span class="verse-card__rule-symbol">✦</span>
+      </div>
+
+      <span class="verse-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+      <p class="verse-card__text">For those who are led by the Spirit of God are the children of God.</p>
+
+      <footer class="verse-card__footer">
+        <span class="verse-card__footer-line"></span>
+        <a class="verse-card__reference" target="_blank" href="https://www.bibleserver.com/NIV/R%C3%B68:14">Rö 8,14</a>
+      </footer>
+
+      <a class="verse-card__gotop" href="#top">↑ Zur Übersicht</a>
+    </article>
+    
+    <article class="verse-card" id="verse-5">
+      <span class="verse-card__corners" aria-hidden="true"></span>
+
+      <div class="verse-card__rule" aria-hidden="true">
+        <span class="verse-card__rule-symbol">✦</span>
+      </div>
+
+      <span class="verse-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+      <p class="verse-card__text">For Christ’s love compels us, because we are convinced that one died for all, and therefore all died.</p>
+
+      <footer class="verse-card__footer">
+        <span class="verse-card__footer-line"></span>
+        <a class="verse-card__reference" target="_blank" href="https://www.bibleserver.com/NIV/2.Kor5:14">2.Kor 5,14</a>
+      </footer>
+
+      <a class="verse-card__gotop" href="#top">↑ Zur Übersicht</a>
+    </article>
+    
+    <article class="verse-card" id="verse-6">
+      <span class="verse-card__corners" aria-hidden="true"></span>
+
+      <div class="verse-card__rule" aria-hidden="true">
+        <span class="verse-card__rule-symbol">✦</span>
+      </div>
+
+      <span class="verse-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+      <p class="verse-card__text">I have been crucified with Christ and I no longer live, but Christ lives in me. The life I now live in the body, I live by faith in the Son of God, who loved me and gave himself for me.</p>
+
+      <footer class="verse-card__footer">
+        <span class="verse-card__footer-line"></span>
+        <a class="verse-card__reference" target="_blank" href="https://www.bibleserver.com/NIV/Gal2:20">Gal 2,20</a>
+      </footer>
+
+      <a class="verse-card__gotop" href="#top">↑ Zur Übersicht</a>
+    </article>
+    
+    <article class="verse-card" id="verse-7">
+      <span class="verse-card__corners" aria-hidden="true"></span>
+
+      <div class="verse-card__rule" aria-hidden="true">
+        <span class="verse-card__rule-symbol">✦</span>
+      </div>
+
+      <span class="verse-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+      <p class="verse-card__text">Now the Lord is the Spirit, and where the Spirit of the Lord is, there is freedom.</p>
+
+      <footer class="verse-card__footer">
+        <span class="verse-card__footer-line"></span>
+        <a class="verse-card__reference" target="_blank" href="https://www.bibleserver.com/NIV/2.Kor3:17">2.Kor 3,17</a>
+      </footer>
+
+      <a class="verse-card__gotop" href="#top">↑ Zur Übersicht</a>
+    </article>
+    
+    <article class="verse-card" id="verse-8">
+      <span class="verse-card__corners" aria-hidden="true"></span>
+
+      <div class="verse-card__rule" aria-hidden="true">
+        <span class="verse-card__rule-symbol">✦</span>
+      </div>
+
+      <span class="verse-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+      <p class="verse-card__text">Thus, by their fruit you will recognise them.</p>
+
+      <footer class="verse-card__footer">
+        <span class="verse-card__footer-line"></span>
+        <a class="verse-card__reference" target="_blank" href="https://www.bibleserver.com/NIV/Mt7:20">Mt 7,20</a>
+      </footer>
+
+      <a class="verse-card__gotop" href="#top">↑ Zur Übersicht</a>
+    </article>
+    
+    <article class="verse-card" id="verse-9">
+      <span class="verse-card__corners" aria-hidden="true"></span>
+
+      <div class="verse-card__rule" aria-hidden="true">
+        <span class="verse-card__rule-symbol">✦</span>
+      </div>
+
+      <span class="verse-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+      <p class="verse-card__text">But very truly I tell you, it is for your good that I am going away. Unless I go away, the Advocate will not come to you; but if I go, I will send him to you. When he comes, he will prove the world to be in the wrong about sin and righteousness and judgment: about sin, because people do not believe in me; about righteousness, because I am going to the Father, where you can see me no longer; and about judgment, because the prince of this world now stands condemned.</p>
+
+      <footer class="verse-card__footer">
+        <span class="verse-card__footer-line"></span>
+        <a class="verse-card__reference" target="_blank" href="https://www.bibleserver.com/NIV/Joh16,7-11">Joh 16,7-11</a>
+      </footer>
+
+      <a class="verse-card__gotop" href="#top">↑ Zur Übersicht</a>
+    </article>
+    
+    <article class="verse-card" id="verse-10">
+      <span class="verse-card__corners" aria-hidden="true"></span>
+
+      <div class="verse-card__rule" aria-hidden="true">
+        <span class="verse-card__rule-symbol">✦</span>
+      </div>
+
+      <span class="verse-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+      <p class="verse-card__text">The Spirit gives life; the flesh counts for nothing. The words I have spoken to you – they are full of the Spirit and life.</p>
+
+      <footer class="verse-card__footer">
+        <span class="verse-card__footer-line"></span>
+        <a class="verse-card__reference" target="_blank" href="https://www.bibleserver.com/NIV/Joh6:63">Joh 6,63</a>
+      </footer>
+
+      <a class="verse-card__gotop" href="#top">↑ Zur Übersicht</a>
+    </article>
+    
+    <article class="verse-card" id="verse-11">
+      <span class="verse-card__corners" aria-hidden="true"></span>
+
+      <div class="verse-card__rule" aria-hidden="true">
+        <span class="verse-card__rule-symbol">✦</span>
+      </div>
+
+      <span class="verse-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+      <p class="verse-card__text">And hope does not put us to shame, because God’s love has been poured out into our hearts through the Holy Spirit, who has been given to us.</p>
+
+      <footer class="verse-card__footer">
+        <span class="verse-card__footer-line"></span>
+        <a class="verse-card__reference" target="_blank" href="https://www.bibleserver.com/NIV/R%C3%B65:5">Rö 5,5</a>
+      </footer>
+
+      <a class="verse-card__gotop" href="#top">↑ Zur Übersicht</a>
+    </article>
+    
+    <article class="verse-card" id="verse-12">
+      <span class="verse-card__corners" aria-hidden="true"></span>
+
+      <div class="verse-card__rule" aria-hidden="true">
+        <span class="verse-card__rule-symbol">✦</span>
+      </div>
+
+      <span class="verse-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+      <p class="verse-card__text">But you will receive power when the Holy Spirit comes on you; and you will be my witnesses in Jerusalem, and in all Judea and Samaria, and to the ends of the earth.’</p>
+
+      <footer class="verse-card__footer">
+        <span class="verse-card__footer-line"></span>
+        <a class="verse-card__reference" target="_blank" href="https://www.bibleserver.com/NIV/Apg1:8">Apg 1,8</a>
+      </footer>
+
+      <a class="verse-card__gotop" href="#top">↑ Zur Übersicht</a>
+    </article>
+    
+    <article class="verse-card" id="verse-13">
+      <span class="verse-card__corners" aria-hidden="true"></span>
+
+      <div class="verse-card__rule" aria-hidden="true">
+        <span class="verse-card__rule-symbol">✦</span>
+      </div>
+
+      <span class="verse-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+      <p class="verse-card__text">But the fruit of the Spirit is love, joy, peace, forbearance, kindness, goodness, faithfulness,</p>
+
+      <footer class="verse-card__footer">
+        <span class="verse-card__footer-line"></span>
+        <a class="verse-card__reference" target="_blank" href="https://www.bibleserver.com/NIV/Gal5:22">Gal 5,22</a>
+      </footer>
+
+      <a class="verse-card__gotop" href="#top">↑ Zur Übersicht</a>
+    </article>
+    
+    <article class="verse-card" id="verse-14">
+      <span class="verse-card__corners" aria-hidden="true"></span>
+
+      <div class="verse-card__rule" aria-hidden="true">
+        <span class="verse-card__rule-symbol">✦</span>
+      </div>
+
+      <span class="verse-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+      <p class="verse-card__text">So I say, live by the Spirit, and you will not gratify the desires of the flesh.</p>
+
+      <footer class="verse-card__footer">
+        <span class="verse-card__footer-line"></span>
+        <a class="verse-card__reference" target="_blank" href="https://www.bibleserver.com/NIV/Gal5:16">Gal 5,16</a>
+      </footer>
+
+      <a class="verse-card__gotop" href="#top">↑ Zur Übersicht</a>
+    </article>
+    
+    <article class="verse-card" id="verse-15">
+      <span class="verse-card__corners" aria-hidden="true"></span>
+
+      <div class="verse-card__rule" aria-hidden="true">
+        <span class="verse-card__rule-symbol">✦</span>
+      </div>
+
+      <span class="verse-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+      <p class="verse-card__text">The acts of the flesh are obvious: sexual immorality, impurity and debauchery;</p>
+
+      <footer class="verse-card__footer">
+        <span class="verse-card__footer-line"></span>
+        <a class="verse-card__reference" target="_blank" href="https://www.bibleserver.com/NIV/Gal5:19">Gal 5,19</a>
+      </footer>
+
+      <a class="verse-card__gotop" href="#top">↑ Zur Übersicht</a>
+    </article>
+    
+    <article class="verse-card" id="verse-16">
+      <span class="verse-card__corners" aria-hidden="true"></span>
+
+      <div class="verse-card__rule" aria-hidden="true">
+        <span class="verse-card__rule-symbol">✦</span>
+      </div>
+
+      <span class="verse-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+      <p class="verse-card__text">Yet to all who did receive him, to those who believed in his name, he gave the right to become children of God –</p>
+
+      <footer class="verse-card__footer">
+        <span class="verse-card__footer-line"></span>
+        <a class="verse-card__reference" target="_blank" href="https://www.bibleserver.com/NIV/Joh1:12">Joh 1,12</a>
+      </footer>
+
+      <a class="verse-card__gotop" href="#top">↑ Zur Übersicht</a>
+    </article>
+    
+  </section>
+
+  <script>
+    (function () {
+      const input = document.getElementById('scriptureSearch');
+      const cards = Array.from(document.querySelectorAll('#scriptureGrid .scripture-card'));
+      const count = document.getElementById('searchCount');
+
+      function filter() {
+        const q = input.value.trim().toLowerCase();
+        let visible = 0;
+        cards.forEach(function (card) {
+          const match = q === '' || card.dataset.search.includes(q);
+          card.hidden = !match;
+          if (match) visible++;
+        });
+        count.textContent = q === ''
+          ? ''
+          : (visible + (visible === 1 ? ' Treffer' : ' Treffer'));
+      }
+
+      input.addEventListener('input', filter);
+    })();
+  </script>
+
+</body>
+</html>
